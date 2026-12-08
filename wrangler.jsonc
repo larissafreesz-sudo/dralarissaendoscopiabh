@@ -1,0 +1,8 @@
+{
+  "name": "dralarissaendoscopia",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash"
+  }
+}

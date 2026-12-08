@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const previousOrigin = 'https://dralarissaendoscopia.netlify.app';
@@ -32,3 +32,5 @@ for (const file of files) {
 }
 
 await copyFile('compartilhamento.png', join(output, 'compartilhamento.png'));
+
+await cp('fotos', join(output, 'fotos'), { recursive: true });

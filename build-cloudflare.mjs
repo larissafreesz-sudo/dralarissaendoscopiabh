@@ -2,7 +2,8 @@ import { copyFile, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const previousOrigin = 'https://dralarissaendoscopia.netlify.app';
-const publicOrigin = 'https://dralarissaendoscopiabh.larissafreesz.workers.dev';
+const workersOrigin = 'https://dralarissaendoscopiabh.larissafreesz.workers.dev';
+const publicOrigin = 'https://larissafreesz.pages.dev';
 const output = 'dist';
 const sitemap = await readFile('sitemap.xml', 'utf8');
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, location]) => {
@@ -22,9 +23,9 @@ for (const file of files) {
   const source = await readFile(file, 'utf8');
   const target = join(output, file);
   await mkdir(dirname(target), { recursive: true });
-  let published = source.replaceAll(previousOrigin, publicOrigin);
+  let published = source.replaceAll(previousOrigin, publicOrigin).replaceAll(workersOrigin, publicOrigin);
   if (file === 'index.html') {
-    const verification = '<meta name="google-site-verification" content="wOwkac8xUt6t2YIvWFcSqUDCLWX-fm2U6vLuzxFP-yg">';
+    const verification = '<meta name="google-site-verification" content="GY-yMG-AKN-61S6eTdUf94TPKVY7E7bMLil7fqDEnsU">';
     published = published.replace('</head>', `${verification}</head>`);
   }
   await writeFile(target, published);

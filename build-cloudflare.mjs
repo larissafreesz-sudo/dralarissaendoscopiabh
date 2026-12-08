@@ -22,8 +22,11 @@ for (const file of files) {
   const source = await readFile(file, 'utf8');
   const target = join(output, file);
   await mkdir(dirname(target), { recursive: true });
-  await writeFile(target, source.replaceAll(previousOrigin, publicOrigin));
+  let published = source.replaceAll(previousOrigin, publicOrigin);
+  if (file === 'index.html') {
+    const verification = '<meta name="google-site-verification" content="wOwkac8xUt6t2YIvWFcSqUDCLWX-fm2U6vLuzxFP-yg">';
+    published = published.replace('</head>', `${verification}</head>`);
+  }
+  await writeFile(target, published);
 }
 
-// Keep the public preview out of search while the medical content is reviewed.
-await writeFile(join(output, '_headers'), '/*\n  X-Robots-Tag: noindex\n');

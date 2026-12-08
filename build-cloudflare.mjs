@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const previousOrigin = 'https://dralarissaendoscopia.netlify.app';
@@ -30,3 +30,4 @@ for (const file of files) {
   await writeFile(target, published);
 }
 
+await copyFile('compartilhamento.png', join(output, 'compartilhamento.png'));

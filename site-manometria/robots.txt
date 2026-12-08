@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manometriabelohorizonte.pages.dev/sitemap.xml

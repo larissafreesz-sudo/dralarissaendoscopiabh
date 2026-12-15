@@ -8,7 +8,7 @@ const output = 'dist';
 const sitemap = await readFile('sitemap.xml', 'utf8');
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, location]) => {
   const url = new URL(location);
-  if (url.origin !== previousOrigin || !/^\/(?:[a-z0-9-]+\/)*$/.test(url.pathname)) {
+  if (![previousOrigin, publicOrigin].includes(url.origin) || !/^\/(?:[a-z0-9-]+\/)*$/.test(url.pathname)) {
     throw new Error(`Invalid sitemap URL: ${location}`);
   }
   return url.pathname;
@@ -32,5 +32,6 @@ for (const file of files) {
 }
 
 await copyFile('compartilhamento.png', join(output, 'compartilhamento.png'));
+await copyFile('b8d93e71a6c24f50b1e82d439c75a604.txt', join(output, 'b8d93e71a6c24f50b1e82d439c75a604.txt'));
 
 await cp('fotos', join(output, 'fotos'), { recursive: true });

@@ -1,0 +1,24 @@
+@media screen {
+:root{color-scheme:dark;--night:#0c1d1a;--panel:#142d28;--raised:#20413a;--accent:#f0cf95;--edge:#54766b;--text:#f4f1e8;--gold:var(--accent)}
+body,body.blue{background:var(--night);color:var(--text);--gold:var(--accent)}
+.white,.card,.qa,.box,#q,table,.clinic{background:var(--panel);border-color:var(--edge)}
+.dark,.tile,#sheet,th,label:has(:checked){background:var(--raised);color:var(--text)}
+.tile,.qa,.num,.card:hover,label:has(:checked){border-color:var(--accent)}
+h1,h2,h3,h4,summary{color:#fffaf1}
+a,.num,.k,.scene .k,.eyebrow,.brand,.dark a,.card a,footer a{color:var(--accent)}
+a:hover{text-decoration:underline;text-underline-offset:.22em}
+button,label,textarea,.scene button{border-color:#77948d}
+textarea{background:var(--night);color:var(--text)}
+textarea::placeholder{color:#bfcdc8}
+button:hover,.scene button:hover,button[aria-pressed=true],.button,.hero .button,.cta,.dark .book,a.cta,button.cta,.card .cta{background:var(--accent);border-color:var(--accent);color:var(--night)}
+.tabs button[aria-pressed=true]:after{color:var(--night)}
+input{accent-color:var(--accent)!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.plot{background:#0b1d2e;border:1px solid var(--edge)}
+#ondas svg text{fill:var(--text)}
+#ondas svg #distancePH text{fill:#e2caff}
+#ondas svg #distancePH path{stroke:#cfa9ff}
+#ondas svg g[stroke="#965c4c"]{stroke:#eec2a5}
+#ondas svg{background:radial-gradient(ellipse,#ffffff09,transparent 75%)}
+::selection{background:var(--accent);color:var(--night)}
+}

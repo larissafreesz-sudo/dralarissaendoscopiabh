@@ -55,13 +55,26 @@ let reflux=false,failed=false,frame=0,tm=$('time'),chart=$('chart'),cc=chart.get
 function trace(){
  let c=base.getContext('2d'),map=c.createImageData(640,240),colors=[[25,59,97],[20,153,150],[249,202,102],[224,88,57]];
  for(let y=0;y<240;y++)for(let x=0;x<640;x++){let p=x/640,h=y/240,gauss=t=>Math.exp(-t*t),v=.06+.64*gauss((h-.055)*37)*(1-gauss((p-.12)*23))+.76*gauss((h-.94)*25)*(1/(1+Math.exp(65*(p-.15)))+1/(1+Math.exp(-50*(p-.81))))+(failed?0:.91*gauss((p-.12-h*.68)*16)*gauss((h-.58)*1.65));let m=Math.min(2.999,3*v),k=Math.floor(m),i=(y*640+x)*4;for(let l=0;l<3;l++)map.data[i+l]=colors[k][l]+(m-k)*(colors[k+1][l]-colors[k][l]);map.data[i+3]=255}c.putImageData(map,0,0);pair('ok','fail',failed);$('traceinfo').textContent=failed?'Falta a faixa diagonal de contração no corpo do esôfago. Um gole isolado não define uma doença.':'A faixa inclinada mostra a contração avançando de cima para baixo. A pressão na saída diminui durante a passagem.';paint()}
-function paint(){let t=+tm.value/100;cc.drawImage(base,0,0);cc.fillStyle='white';cc.fillRect(637*t,0,3,240);$('drop').setAttribute('cx',reflux?330-193*t:40+290*t);$('tick').textContent=tm.value+'%';}
+function paint(){let t=+tm.value/100;cc.drawImage(base,0,0);cc.fillStyle='white';cc.fillRect(637*t,0,3,240);const bell=u=>Math.exp(-u*u),smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+const x=reflux?330-197*smooth((t-.1)/.85):46+284*smooth(t/.94);
+const open=smooth((t-.03)/(reflux?.14:.32))*(1-smooth((t-(reflux?.56:.82))/(reflux?.24:.16)));
+let upper=[],lower=[];
+for(let i=14;i<=286;i+=2){
+ const k=bell((i-266)/12),wave=reflux?0:bell((i-x+39)/17);
+ const r=(12+5*bell((i-x)/24)-10*wave)*(1-k)+12*k*open;
+ upper.push(i+','+(80-r));lower.push(i+','+(80+r))
+}
+$('tube').setAttribute('d','M'+upper.join(' L')+' L'+lower.reverse().join(' L')+'Z');
+for(const sign of [-1,1])$('gate'+sign).setAttribute('cy',80+sign*(7+12*open));
+$('drop').setAttribute('transform','translate('+x+' '+(80+11*smooth((x-292)/38))+') scale('+(reflux?-1:1)+' 1)');
+$('phase').textContent=reflux?(t<.17?'O esfíncter relaxa':t<.56?'O líquido volta ao esôfago':'O esfíncter volta a fechar'):(t<.35?'O esôfago se contrai atrás do gole':t<.82?'O esfíncter relaxa e o líquido passa':'O esfíncter volta a fechar');
+$('tick').textContent=Math.round(100*t)+'%';}
 function route(){pair('sw','rf',reflux);$('pathtext').textContent=reflux?'No refluxo, parte do conteúdo retorna do estômago ao esôfago. Pode haver episódios sem doença.':'Na deglutição, a passagem para o estômago relaxa enquanto a onda muscular empurra o líquido.';paint()}
-function pause(){cancelAnimationFrame(frame);frame=0;$('play').textContent='Reproduzir'}
-function restart(){pause();tm.value=0;paint()}
+function pause(){cancelAnimationFrame(frame);frame=0;$('play').textContent=+tm.value===100?'Repetir':+tm.value?'Continuar':'Reproduzir'}
+function restart(){tm.value=0;pause();paint()}
 $('play').onclick=()=>{if(frame)return pause();if(+tm.value===100)tm.value=0;let start=performance.now()-tm.value*65;function step(now){tm.value=Math.min(100,(now-start)/65);paint();if(+tm.value===100)return pause();frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step);$('play').textContent='Pausar'};
 $('reset').onclick=restart;tm.oninput=()=>{pause();paint()};chart.onclick=e=>{pause();tm.value=100*e.offsetX/chart.clientWidth;paint()};
-$('ok').onclick=$('fail').onclick=e=>{failed=e.currentTarget.id==='fail';restart();trace()};$('sw').onclick=$('rf').onclick=e=>{reflux=e.currentTarget.id==='rf';restart();route()};trace();route();
+$('ok').onclick=$('fail').onclick=e=>{failed=e.currentTarget.id==='fail';restart();trace()};$('sw').onclick=$('rf').onclick=e=>{reflux=e.currentTarget.id==='rf';restart();route();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("play").click()};trace();route();
 
 const topics=[
 ['Azia e refluxo','Como se manifesta?|Queimação|Retorno de líquido|Ambos|Outra sensação','Quando incomoda mais?|Após comer|Ao deitar|Em jejum|Sem padrão','Com que frequência?|Ocasionalmente|Toda semana|Todo dia|Não sei','Acorda durante a noite por isso?|Sim|Não|Às vezes','Já fez investigação?|Endoscopia|pHmetria|Ambas|Nenhuma','Como diferenciar refluxo de outras causas dos meus sintomas?'],

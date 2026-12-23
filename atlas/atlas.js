@@ -51,11 +51,12 @@ function move(a,b){yaw+=a;zoom=Math.min(1.75,Math.max(.8,zoom+b));draw()}
 $('left').onclick=()=>move(-.35,0);$('right').onclick=()=>move(.35,0);$('plus').onclick=()=>move(0,.2);$('minus').onclick=()=>move(0,-.2);$('home').onclick=()=>{yaw=0;zoom=1;draw()};
 model.onkeydown=e=>{let key={ArrowLeft:'left',ArrowRight:'right','+':'plus','-':'minus',Home:'home'}[e.key];if(key){e.preventDefault();$(key).click()}};
 let start=null,angle=0;model.onpointerdown=e=>{start=e.clientX;angle=yaw;model.setPointerCapture(e.pointerId)};model.onpointermove=e=>{if(start!==null){yaw=angle+(e.clientX-start)*.015;draw()}};model.onpointercancel=()=>start=null;model.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)<5){let r=model.getBoundingClientRect(),i=ids[Math.floor((e.clientY-r.top)*H/r.height)*W+Math.floor((e.clientX-r.left)*W/r.width)];if(i>=0)show(i)}start=null};show(0);
-let reflux=false,failed=false,frame=0,tm=$('time'),chart=$('chart'),cc=chart.getContext('2d'),base=document.createElement('canvas');base.width=640;base.height=240;
+let reflux=false,failed=false,ct=$('ctime'),tm=$('time'),chart=$('chart'),cc=chart.getContext('2d'),base=document.createElement('canvas');base.width=640;base.height=240;
 function trace(){
  let c=base.getContext('2d'),map=c.createImageData(640,240),colors=[[25,59,97],[20,153,150],[249,202,102],[224,88,57]];
- for(let y=0;y<240;y++)for(let x=0;x<640;x++){let p=x/640,h=y/240,gauss=t=>Math.exp(-t*t),v=.06+.64*gauss((h-.055)*37)*(1-gauss((p-.12)*23))+.76*gauss((h-.94)*25)*(1/(1+Math.exp(65*(p-.15)))+1/(1+Math.exp(-50*(p-.81))))+(failed?0:.91*gauss((p-.12-h*.68)*16)*gauss((h-.58)*1.65));let m=Math.min(2.999,3*v),k=Math.floor(m),i=(y*640+x)*4;for(let l=0;l<3;l++)map.data[i+l]=colors[k][l]+(m-k)*(colors[k+1][l]-colors[k][l]);map.data[i+3]=255}c.putImageData(map,0,0);pair('ok','fail',failed);$('traceinfo').textContent=failed?'Falta a faixa diagonal de contração no corpo do esôfago. Um gole isolado não define uma doença.':'A faixa inclinada mostra a contração avançando de cima para baixo. A pressão na saída diminui durante a passagem.';paint()}
-function paint(){let t=+tm.value/100;cc.drawImage(base,0,0);cc.fillStyle='white';cc.fillRect(637*t,0,3,240);const bell=u=>Math.exp(-u*u),smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+ for(let y=0;y<240;y++)for(let x=0;x<640;x++){let p=x/640,h=y/240,gauss=t=>Math.exp(-t*t),v=.06+.64*gauss((h-.055)*37)*(1-gauss((p-.12)*23))+.76*gauss((h-.94)*25)*(1/(1+Math.exp(65*(p-.15)))+1/(1+Math.exp(-50*(p-.81))))+(failed?0:.91*gauss((p-.12-h*.68)*16)*gauss((h-.58)*1.65));let m=Math.min(2.999,3*v),k=Math.floor(m),i=(y*640+x)*4;for(let l=0;l<3;l++)map.data[i+l]=colors[k][l]+(m-k)*(colors[k+1][l]-colors[k][l]);map.data[i+3]=255}c.putImageData(map,0,0);pair('ok','fail',failed);$('traceinfo').textContent=failed?'Falta a faixa diagonal de contração no corpo do esôfago. Um gole isolado não define uma doença.':'A faixa inclinada mostra a contração avançando de cima para baixo. A pressão na saída diminui durante a passagem.';paintChart()}
+function paintChart(){let t=+ct.value/100;$('ctick').textContent=Math.round(100*t)+'%';cc.drawImage(base,0,0);cc.fillStyle='white';cc.fillRect(637*t,0,3,240);}
+function paint(){let t=+tm.value/100;const bell=u=>Math.exp(-u*u),smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
 const x=reflux?330-197*smooth((t-.1)/.85):46+284*smooth(t/.94);
 const open=smooth((t-.03)/(reflux?.14:.32))*(1-smooth((t-(reflux?.56:.82))/(reflux?.24:.16)));
 let upper=[],lower=[];
@@ -70,11 +71,32 @@ $('drop').setAttribute('transform','translate('+x+' '+(80-34*smooth((x-292)/38))
 $('phase').textContent=reflux?(t<.17?'O esfíncter relaxa':t<.56?'O líquido volta ao esôfago':'O esfíncter volta a fechar'):(t<.35?'O esôfago se contrai atrás do gole':t<.82?'O esfíncter relaxa e o líquido passa':'O esfíncter volta a fechar');
 $('tick').textContent=Math.round(100*t)+'%';}
 function route(){pair('sw','rf',reflux);$('pathtext').textContent=reflux?'No refluxo, parte do conteúdo retorna do estômago ao esôfago. Pode haver episódios sem doença.':'Na deglutição, a passagem para o estômago relaxa enquanto a onda muscular empurra o líquido.';paint()}
-function pause(){cancelAnimationFrame(frame);frame=0;$('play').textContent=+tm.value===100?'Repetir':+tm.value?'Continuar':'Reproduzir'}
-function restart(){tm.value=0;pause();paint()}
-$('play').onclick=()=>{if(frame)return pause();if(+tm.value===100)tm.value=0;let start=performance.now()-tm.value*65;function step(now){tm.value=Math.min(100,(now-start)/65);paint();if(+tm.value===100)return pause();frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step);$('play').textContent='Pausar'};
-$('reset').onclick=restart;tm.oninput=()=>{pause();paint()};chart.onclick=e=>{pause();tm.value=100*e.offsetX/chart.clientWidth;paint()};
-$('ok').onclick=$('fail').onclick=e=>{failed=e.currentTarget.id==='fail';restart();trace()};$('sw').onclick=$('rf').onclick=e=>{reflux=e.currentTarget.id==='rf';restart();route();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("play").click()};trace();route();
+function player(prefix,slider,render,label){
+ let frame=0;
+ const play=$(prefix+'play'),reset=$(prefix+'reset');
+ function caption(value){play.textContent=value;play.setAttribute('aria-label',value+' '+label)}
+ function pause(){cancelAnimationFrame(frame);frame=0;caption(+slider.value===100?'Repetir':+slider.value?'Continuar':'Reproduzir')}
+ function seek(value){slider.value=value;pause();render()}
+ function start(){
+  if(+slider.value===100)seek(0);
+  const origin=performance.now()-slider.value*65;
+  function step(now){
+   slider.value=Math.max(0,Math.min(100,(now-origin)/65));render();
+   if(+slider.value>=100)return pause();
+   frame=requestAnimationFrame(step)
+  }
+  frame=requestAnimationFrame(step);caption('Pausar')
+ }
+ play.onclick=()=>frame?pause():start();
+ reset.onclick=()=>seek(0);reset.setAttribute('aria-label','Voltar ao início do '+label);
+ slider.oninput=()=>seek(slider.value);
+ pause();
+ return {seek,start}
+}
+const drawingPlayer=player('',tm,paint,'desenho'),plotPlayer=player('c',ct,paintChart,'gráfico');
+chart.onclick=e=>plotPlayer.seek(100*e.offsetX/chart.clientWidth);
+$('ok').onclick=$('fail').onclick=e=>{failed=e.currentTarget.id==='fail';plotPlayer.seek(0);trace()};
+$('sw').onclick=$('rf').onclick=e=>{reflux=e.currentTarget.id==='rf';drawingPlayer.seek(0);route();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)drawingPlayer.start()};trace();route();
 
 const topics=[
 ['Azia e refluxo','Como se manifesta?|Queimação|Retorno de líquido|Ambos|Outra sensação','Quando incomoda mais?|Após comer|Ao deitar|Em jejum|Sem padrão','Com que frequência?|Ocasionalmente|Toda semana|Todo dia|Não sei','Acorda durante a noite por isso?|Sim|Não|Às vezes','Já fez investigação?|Endoscopia|pHmetria|Ambas|Nenhuma','Como diferenciar refluxo de outras causas dos meus sintomas?'],

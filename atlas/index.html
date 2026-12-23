@@ -5,8 +5,8 @@
 <div class="box"><div class="scene"><div class="k" id="label">Anatomia • 3D</div><canvas width="600" height="540" id="model" tabindex="0" aria-label="Modelo digestivo. Gire com as setas, use mais e menos para zoom ou selecione a estrutura na lista."></canvas>
 <div class="row"><button id="left" aria-label="Girar à esquerda">↶</button><button id="right" aria-label="Girar à direita">↷</button><button id="minus" aria-label="Reduzir">−</button><button id="plus" aria-label="Ampliar">+</button><button id="home">Recentrar</button></div><small>Arraste para girar · Toque para explorar · Fora de escala</small></div>
 <div><div class="row"><button id="easy" aria-pressed="true">Para pacientes</button><button id="med" aria-pressed="false">Visão clínica</button></div><div id="organs" class="tabs"></div><div aria-live="polite"><h2 id="part">Esôfago</h2><p id="explain">Ondas musculares conduzem a comida ao estômago.</p><a id="guide" href="/manometria-esofagica/">Ler sobre o exame →</a></div></div></div>
-<section id="ondas" class="section"><div class="k">Movimento e pressão</div><h2>O que acontece quando você engole?</h2><p>Escolha uma simulação. A primeira acompanha o sentido do líquido. A segunda mostra como as pressões aparecem na manometria.</p>
-<div class="box"><div><h3>Trajeto do líquido</h3><div class="row"><button id="sw">Deglutição</button><button id="rf">Refluxo</button></div><svg viewBox="0 0 330 414" width="100%" style="display:block;max-width:320px;margin:12px auto" role="img" aria-label="Esôfago na vertical, da garganta ao estômago. O líquido verde desce na deglutição e sobe no refluxo.">
+<section id="ondas" class="section"><div class="k">Movimento e pressão</div><h2>Como funciona o esôfago?</h2><p>Escolha uma animação para acompanhar o líquido ou a passagem de uma sonda. Você pode reproduzir o gráfico de pressão separadamente.</p>
+<div class="box"><div><h3>Trajeto do líquido e das sondas</h3><div class="row" style="display:grid;grid-template-columns:1fr 1fr"><button id="sw">Deglutição</button><button id="rf">Refluxo</button><button id="mano">Sonda de manometria</button><button id="phprobe">Sonda de pHmetria</button></div><svg viewBox="0 0 330 414" width="100%" style="display:block;max-width:320px;margin:12px auto" role="img" aria-label="Esôfago vertical com simulações de deglutição, refluxo e posição das sondas.">
 <defs><linearGradient id="wall"><stop stop-color="#c87b69"/><stop offset=".48" stop-color="#ffe2ce"/><stop offset="1" stop-color="#bf6856"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#36bfac"/><stop offset="1" stop-color="#006651"/></linearGradient></defs>
 <g stroke="#a86457" stroke-width="2" fill="url(#wall)">
 <path d="M119 270C122 298 143 324 121 340S85 326 61 346Q47 359 56 385L79 380Q69 354 94 365C149 407 225 385 245 323C265 254 201 230 177 268Q165 285 163 258Z"/>
@@ -17,9 +17,13 @@
 <path id="tube" fill="#fff6e8"/>
 <g fill="#ac5546"><ellipse id="gate-1" cx="266" cy="73" rx="10" ry="7"/><ellipse id="gate1" cx="266" cy="87" rx="10" ry="7"/></g>
 <g id="drop"><path fill="url(#water)" d="M-22 0Q15 -19 20 0Q15 19 -22 0"/><path stroke="#c9fff1" stroke-width="2" stroke-linecap="round" d="M0 -4Q7 -6 12 -4"/></g></g>
+<g id="catheter" style="display:none" stroke-linecap="round" fill="none">
+<path id="shaft"/><path id="core"/><g id="bands" stroke="#123e5c" stroke-width="3"><path id="band0" d="M-4 0H4"/><path id="band1" d="M-4 0H4"/><path id="band2" d="M-4 0H4"/><path id="band3" d="M-4 0H4"/><path id="band4" d="M-4 0H4"/><path id="band5" d="M-4 0H4"/><path id="band6" d="M-4 0H4"/><path id="band7" d="M-4 0H4"/><path id="band8" d="M-4 0H4"/><path id="band9" d="M-4 0H4"/><path id="band10" d="M-4 0H4"/><path id="band11" d="M-4 0H4"/><path id="band12" d="M-4 0H4"/><path id="band13" d="M-4 0H4"/><path id="band14" d="M-4 0H4"/><path id="band15" d="M-4 0H4"/><path id="band16" d="M-4 0H4"/><path id="band17" d="M-4 0H4"/><path id="band18" d="M-4 0H4"/><path id="band19" d="M-4 0H4"/><path id="band20" d="M-4 0H4"/><path id="band21" d="M-4 0H4"/><path id="band22" d="M-4 0H4"/><path id="band23" d="M-4 0H4"/><path id="band24" d="M-4 0H4"/><path id="band25" d="M-4 0H4"/><path id="band26" d="M-4 0H4"/><path id="band27" d="M-4 0H4"/><path id="band28" d="M-4 0H4"/><path id="band29" d="M-4 0H4"/></g>
+<circle id="electrode" cx="145" r="5" fill="#ffbd40" stroke="#723e13" stroke-width="2"/></g>
+<g id="distancePH" style="display:none"><path d="M153 211H197M176 256H197" stroke="#744891" stroke-dasharray="4 3"/><path d="M192 211H201M197 211V256M192 256H201" fill="none" stroke="#744891" stroke-width="2"/><text x="205" y="239" font-size="16" fill="#583470">≈ 5 cm</text></g>
 <g stroke="#965c4c" fill="none"><path d="M88 32H114M175 137H209M93 266H119M199 353L230 382H246"/></g>
 <g font-size="16" font-weight="600" fill="#17392e"><text x="4" y="37">Garganta</text><text x="215" y="142">Esôfago</text><text x="6" y="271">Esfíncter</text><text x="232" y="402">Estômago</text></g></svg>
-<strong id="phase" style="display:block;min-height:3em"></strong><div class="row" style="margin-top:14px"><button class="cta" id="play">Reproduzir</button><button id="reset">Voltar ao início</button><span id="tick"></span></div><input aria-label="Tempo do desenho" id="time" type="range" min="0" step="0.01" max="100" value="0" style="width:100%;height:34px;accent-color:#267569"><p id="pathtext"></p><small>O retorno de líquido é ilustrativo. A manometria sozinha não confirma refluxo.</small></div>
+<strong id="phase" style="display:block;min-height:3em"></strong><div class="row" style="margin-top:14px"><button class="cta" id="play">Reproduzir</button><button id="reset">Voltar ao início</button><span id="tick"></span></div><input aria-label="Tempo do desenho" id="time" type="range" min="0" step="0.01" max="100" value="0" style="width:100%;height:34px;accent-color:#267569"><p id="pathtext"></p><small>Ilustrações sem escala, a partir da garganta. A manometria sozinha não confirma refluxo.</small></div>
 <div><h3>Traçado de pressão</h3><div class="row"><button id="ok">Onda coordenada</button><button id="fail">Falha</button></div><p id="traceinfo"></p><div class="plot"><div class="legend">Garganta <span>Tempo →</span></div><canvas class="chart" id="chart" width="640" height="240" aria-label="Mapa de pressão ilustrativo do esôfago"></canvas><div class="legend">Junção com o estômago</div><hr><div class="legend">Menor pressão <span class="scale"></span> Maior pressão</div></div><div class="row" style="margin-top:14px"><button class="cta" id="cplay">Reproduzir</button><button id="creset">Voltar ao início</button><span id="ctick"></span></div><input aria-label="Tempo do gráfico" id="ctime" type="range" min="0" step="0.01" max="100" value="0" style="width:100%;height:34px;accent-color:#267569"></div></div>
 <small>O desenho e o gráfico têm controles independentes. Cores e duração didáticas, sem dados de pacientes ou valor diagnóstico.</small></section>
 <section id="q" class="section"><div class="k">Roteiro privado • Consulta</div><h2>O que você gostaria de conversar?</h2><p>Escolha um tema e responda ao que fizer sentido para você. O roteiro organiza sua conversa e não fornece diagnóstico ou pontuação. As respostas ficam apenas nesta página e não são enviadas ao consultório.</p><p class="notice">Dor intensa ou nova no peito, falta de ar, sangramento volumoso ou alimento preso com incapacidade de engolir saliva exigem atendimento urgente. Não aguarde o questionário.</p>
@@ -78,26 +82,51 @@ function move(a,b){yaw+=a;zoom=Math.min(1.75,Math.max(.8,zoom+b));draw()}
 $('left').onclick=()=>move(-.35,0);$('right').onclick=()=>move(.35,0);$('plus').onclick=()=>move(0,.2);$('minus').onclick=()=>move(0,-.2);$('home').onclick=()=>{yaw=0;zoom=1;draw()};
 model.onkeydown=e=>{let key={ArrowLeft:'left',ArrowRight:'right','+':'plus','-':'minus',Home:'home'}[e.key];if(key){e.preventDefault();$(key).click()}};
 let start=null,angle=0;model.onpointerdown=e=>{start=e.clientX;angle=yaw;model.setPointerCapture(e.pointerId)};model.onpointermove=e=>{if(start!==null){yaw=angle+(e.clientX-start)*.015;draw()}};model.onpointercancel=()=>start=null;model.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)<5){let r=model.getBoundingClientRect(),i=ids[Math.floor((e.clientY-r.top)*H/r.height)*W+Math.floor((e.clientX-r.left)*W/r.width)];if(i>=0)show(i)}start=null};show(0);
-let reflux=false,failed=false,ct=$('ctime'),tm=$('time'),chart=$('chart'),cc=chart.getContext('2d'),base=document.createElement('canvas');base.width=640;base.height=240;
+let mode="sw",reflux=false,failed=false,ct=$('ctime'),tm=$('time'),chart=$('chart'),cc=chart.getContext('2d'),base=document.createElement('canvas');base.width=640;base.height=240;
 function trace(){
  let c=base.getContext('2d'),map=c.createImageData(640,240),colors=[[25,59,97],[20,153,150],[249,202,102],[224,88,57]];
  for(let y=0;y<240;y++)for(let x=0;x<640;x++){let p=x/640,h=y/240,gauss=t=>Math.exp(-t*t),v=.06+.64*gauss((h-.055)*37)*(1-gauss((p-.12)*23))+.76*gauss((h-.94)*25)*(1/(1+Math.exp(65*(p-.15)))+1/(1+Math.exp(-50*(p-.81))))+(failed?0:.91*gauss((p-.12-h*.68)*16)*gauss((h-.58)*1.65));let m=Math.min(2.999,3*v),k=Math.floor(m),i=(y*640+x)*4;for(let l=0;l<3;l++)map.data[i+l]=colors[k][l]+(m-k)*(colors[k+1][l]-colors[k][l]);map.data[i+3]=255}c.putImageData(map,0,0);pair('ok','fail',failed);$('traceinfo').textContent=failed?'Falta a faixa diagonal de contração no corpo do esôfago. Um gole isolado não define uma doença.':'A faixa inclinada mostra a contração avançando de cima para baixo. A pressão na saída diminui durante a passagem.';paintChart()}
 function paintChart(){let t=+ct.value/100;$('ctick').textContent=Math.round(100*t)+'%';cc.drawImage(base,0,0);cc.fillStyle='white';cc.fillRect(637*t,0,3,240);}
 function paint(){let t=+tm.value/100;const bell=u=>Math.exp(-u*u),smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
 const x=reflux?330-197*smooth((t-.1)/.85):46+284*smooth(t/.94);
-const open=smooth((t-.03)/(reflux?.14:.32))*(1-smooth((t-(reflux?.56:.82))/(reflux?.24:.16)));
+const man=mode==='mano',ph=mode==='phprobe',probe=man||ph;
+const tip=26+(man?288:190)*smooth(t/.95);
+const open=probe?(man?.61*smooth((tip-238)/23):0):smooth((t-.03)/(reflux?.14:.32))*(1-smooth((t-(reflux?.56:.82))/(reflux?.24:.16)));
 let upper=[],lower=[];
 for(let i=14;i<=286;i+=2){
- const k=bell((i-266)/12),wave=reflux?0:bell((i-x+39)/17);
- const r=(12+5*bell((i-x)/24)-10*wave)*(1-k)+12*k*open;
+ const k=bell((i-266)/12),wave=(probe||reflux)?0:bell((i-x+39)/17);
+ const r=(12+(probe?0:5*bell((i-x)/24))-10*wave)*(1-k)+12*k*open;
  upper.push(i+','+(80-r));lower.push(i+','+(80+r))
 }
 $('tube').setAttribute('d','M'+upper.join(' L')+' L'+lower.reverse().join(' L')+'Z');
 for(const sign of [-1,1])$('gate'+sign).setAttribute('cy',80+sign*(7+12*open));
+$('drop').style.display=probe?'none':'';
+$('catheter').style.display=probe?'':'none';
+$('distancePH').style.display=ph&&tip>=215?'':'none';
+if(probe){
+ const px=y=>145+16*smooth((y-280)/42);
+ let d='M145 14';
+ for(let y=16;y<tip;y+=2)d+=' L'+px(y)+' '+y;
+ d+=' L'+px(tip)+' '+tip;
+ for(const id of ['shaft','core']){
+  const path=$(id);path.setAttribute('d',d);path.setAttribute('stroke-width',id==='shaft'?(man?10:4):(man?6:1.6))
+ }
+ $('shaft').setAttribute('stroke',man?'#164e73':'#643b86');
+ $('core').setAttribute('stroke',man?'#78bdd7':'#c5a2e3');
+ $('bands').style.display=man?'':'none';
+ if(man)for(let i=0;i<30;i++){
+  const y=tip-7-i*10,band=$('band'+i);
+  band.style.display=y>=16?'':'none';
+  band.setAttribute('transform','translate('+px(y)+' '+y+') rotate('+(y>280?-22:0)+')')
+ }
+ $('electrode').style.display=ph?'':'none';
+ $('electrode').setAttribute('cy',tip-5);
+}
 $('drop').setAttribute('transform','translate('+x+' '+(80-34*smooth((x-292)/38))+') scale('+(reflux?-1:1)+' 1)');
-$('phase').textContent=reflux?(t<.17?'O esfíncter relaxa':t<.56?'O líquido volta ao esôfago':'O esfíncter volta a fechar'):(t<.35?'O esôfago se contrai atrás do gole':t<.82?'O esfíncter relaxa e o líquido passa':'O esfíncter volta a fechar');
+$('phase').textContent=man?(tip<250?'A sonda desce pelo esôfago':tip<288?'A sonda atravessa o esfíncter':'Os últimos sensores ficam no estômago'):ph?(tip<215?'A sonda fina desce pelo esôfago':'O sensor de pH fica acima do esfíncter'):reflux?(t<.17?'O esfíncter relaxa':t<.56?'O líquido volta ao esôfago':'O esfíncter volta a fechar'):(t<.35?'O esôfago se contrai atrás do gole':t<.82?'O esfíncter relaxa e o líquido passa':'O esfíncter volta a fechar');
 $('tick').textContent=Math.round(100*t)+'%';}
-function route(){pair('sw','rf',reflux);$('pathtext').textContent=reflux?'No refluxo, parte do conteúdo retorna do estômago ao esôfago. Pode haver episódios sem doença.':'Na deglutição, a passagem para o estômago relaxa enquanto a onda muscular empurra o líquido.';paint()}
+function route(){for(const id of ['sw','rf','mano','phprobe'])$(id).setAttribute('aria-pressed',String(mode===id));
+$('pathtext').textContent=mode==='mano'?'A sonda entra pelo nariz. Os anéis azuis representam sensores que medem a pressão ao longo do esôfago e na entrada do estômago durante a deglutição.':mode==='phprobe'?'A sonda fina entra pelo nariz. O ponto dourado mostra o sensor que mede a acidez no esôfago. Em geral, ele fica 5 cm acima da borda superior do esfíncter esofágico inferior, localizado pela manometria.':reflux?'No refluxo, parte do conteúdo retorna do estômago ao esôfago. Pode haver episódios sem doença.':'Na deglutição, a passagem para o estômago relaxa enquanto a onda muscular empurra o líquido.';paint()}
 function player(prefix,slider,render,label){
  let frame=0;
  const play=$(prefix+'play'),reset=$(prefix+'reset');
@@ -123,7 +152,7 @@ function player(prefix,slider,render,label){
 const drawingPlayer=player('',tm,paint,'desenho'),plotPlayer=player('c',ct,paintChart,'gráfico');
 chart.onclick=e=>plotPlayer.seek(100*e.offsetX/chart.clientWidth);
 $('ok').onclick=$('fail').onclick=e=>{failed=e.currentTarget.id==='fail';plotPlayer.seek(0);trace()};
-$('sw').onclick=$('rf').onclick=e=>{reflux=e.currentTarget.id==='rf';drawingPlayer.seek(0);route();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)drawingPlayer.start()};trace();route();
+$('mano').onclick=$('phprobe').onclick=$('sw').onclick=$('rf').onclick=e=>{mode=e.currentTarget.id;reflux=mode==='rf';drawingPlayer.seek(0);route();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)drawingPlayer.start()};trace();route();
 
 const topics=[
 ['Azia e refluxo','Como se manifesta?|Queimação|Retorno de líquido|Ambos|Outra sensação','Quando incomoda mais?|Após comer|Ao deitar|Em jejum|Sem padrão','Com que frequência?|Ocasionalmente|Toda semana|Todo dia|Não sei','Acorda durante a noite por isso?|Sim|Não|Às vezes','Já fez investigação?|Endoscopia|pHmetria|Ambas|Nenhuma','Como diferenciar refluxo de outras causas dos meus sintomas?'],

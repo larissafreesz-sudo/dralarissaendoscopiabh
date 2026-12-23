@@ -66,7 +66,7 @@ for(let i=14;i<=286;i+=2){
 }
 $('tube').setAttribute('d','M'+upper.join(' L')+' L'+lower.reverse().join(' L')+'Z');
 for(const sign of [-1,1])$('gate'+sign).setAttribute('cy',80+sign*(7+12*open));
-$('drop').setAttribute('transform','translate('+x+' '+(80+11*smooth((x-292)/38))+') scale('+(reflux?-1:1)+' 1)');
+$('drop').setAttribute('transform','translate('+x+' '+(80-34*smooth((x-292)/38))+') scale('+(reflux?-1:1)+' 1)');
 $('phase').textContent=reflux?(t<.17?'O esfíncter relaxa':t<.56?'O líquido volta ao esôfago':'O esfíncter volta a fechar'):(t<.35?'O esôfago se contrai atrás do gole':t<.82?'O esfíncter relaxa e o líquido passa':'O esfíncter volta a fechar');
 $('tick').textContent=Math.round(100*t)+'%';}
 function route(){pair('sw','rf',reflux);$('pathtext').textContent=reflux?'No refluxo, parte do conteúdo retorna do estômago ao esôfago. Pode haver episódios sem doença.':'Na deglutição, a passagem para o estômago relaxa enquanto a onda muscular empurra o líquido.';paint()}

@@ -6,14 +6,19 @@
 <div class="row"><button id="left" aria-label="Girar à esquerda">↶</button><button id="right" aria-label="Girar à direita">↷</button><button id="minus" aria-label="Reduzir">−</button><button id="plus" aria-label="Ampliar">+</button><button id="home">Recentrar</button></div><small>Arraste para girar · Toque para explorar · Fora de escala</small></div>
 <div><div class="row"><button id="easy" aria-pressed="true">Para pacientes</button><button id="med" aria-pressed="false">Visão clínica</button></div><div id="organs" class="tabs"></div><div aria-live="polite"><h2 id="part">Esôfago</h2><p id="explain">Ondas musculares conduzem a comida ao estômago.</p><a id="guide" href="/manometria-esofagica/">Ler sobre o exame →</a></div></div></div>
 <section id="ondas" class="section"><div class="k">Movimento e pressão</div><h2>O que acontece quando você engole?</h2><p>Escolha uma simulação. A primeira acompanha o sentido do líquido. A segunda mostra como as pressões aparecem na manometria.</p>
-<div class="box"><div><h3>Trajeto do líquido</h3><div class="row"><button id="sw">Deglutição</button><button id="rf">Refluxo</button></div><svg viewBox="0 0 400 166" width="100%" role="img" aria-label="Esôfago em corte, com líquido verde e esfíncter na entrada do estômago">
-<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#c87b69"/><stop offset=".5" stop-color="#ffe2ce"/><stop offset="1" stop-color="#bf6856"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#36bfac"/><stop offset="1" stop-color="#006651"/></linearGradient></defs>
-<path fill="url(#wall)" stroke="#a86457" stroke-width="2" d="M14 55H270C294 55 294 28 340 33C408 42 386 149 317 137Q289 132 273 105H14"/>
-<path fill="#fff6e8" d="M280 68C302 67 303 41 338 46C385 51 375 132 320 124Q300 119 281 92Z"/>
+<div class="box"><div><h3>Trajeto do líquido</h3><div class="row"><button id="sw">Deglutição</button><button id="rf">Refluxo</button></div><svg viewBox="0 0 330 414" width="100%" style="display:block;max-width:320px;margin:12px auto" role="img" aria-label="Esôfago na vertical, da garganta ao estômago. O líquido verde desce na deglutição e sobe no refluxo.">
+<defs><linearGradient id="wall"><stop stop-color="#c87b69"/><stop offset=".48" stop-color="#ffe2ce"/><stop offset="1" stop-color="#bf6856"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#36bfac"/><stop offset="1" stop-color="#006651"/></linearGradient></defs>
+<g stroke="#a86457" stroke-width="2" fill="url(#wall)">
+<path d="M119 270C122 298 143 324 121 340S85 326 61 346Q47 359 56 385L79 380Q69 354 94 365C149 407 225 385 245 323C265 254 201 230 177 268Q165 285 163 258Z"/>
+<path d="M108 14Q120 42 120 63V283L170 283V63Q170 42 182 14Q145 5 108 14Z" stroke-linejoin="round"/>
+</g>
+<path fill="#fff6e8" d="M133 284Q133 310 143 324C155 350 118 369 93 355Q59 341 63 382L71 381Q63 351 92 358C151 395 218 374 232 318C245 267 204 251 186 280Q168 294 157 284Z"/>
+<g transform="translate(225 0) rotate(90)">
 <path id="tube" fill="#fff6e8"/>
 <g fill="#ac5546"><ellipse id="gate-1" cx="266" cy="73" rx="10" ry="7"/><ellipse id="gate1" cx="266" cy="87" rx="10" ry="7"/></g>
-<g id="drop"><path fill="url(#water)" d="M-22 0Q15 -19 20 0Q15 19 -22 0"/><path stroke="#c9fff1" stroke-width="2" stroke-linecap="round" d="M0 -4Q7 -6 12 -4"/></g>
-<g font-size="16" fill="#17392e"><text x="10" y="39">Garganta</text><text x="131" y="39">Esôfago</text><text x="295" y="23">Estômago</text><path stroke="#865648" d="M266 107v26"/><text x="228" y="152">Esfíncter</text></g></svg>
+<g id="drop"><path fill="url(#water)" d="M-22 0Q15 -19 20 0Q15 19 -22 0"/><path stroke="#c9fff1" stroke-width="2" stroke-linecap="round" d="M0 -4Q7 -6 12 -4"/></g></g>
+<g stroke="#965c4c" fill="none"><path d="M88 32H114M175 137H209M93 266H119M199 353L230 382H246"/></g>
+<g font-size="16" font-weight="600" fill="#17392e"><text x="4" y="37">Garganta</text><text x="215" y="142">Esôfago</text><text x="6" y="271">Esfíncter</text><text x="232" y="402">Estômago</text></g></svg>
 <strong id="phase" style="display:block;min-height:3em"></strong><div class="row" style="margin-top:14px"><button class="cta" id="play">Reproduzir</button><button id="reset">Voltar ao início</button><span id="tick"></span></div><input aria-label="Tempo das duas simulações" id="time" type="range" min="0" step="0.01" max="100" value="0" style="width:100%;height:34px;accent-color:#267569"><p id="pathtext"></p><small>O retorno de líquido é ilustrativo. A manometria sozinha não confirma refluxo.</small></div>
 <div><h3>Traçado de pressão</h3><div class="row"><button id="ok">Onda coordenada</button><button id="fail">Falha</button></div><p id="traceinfo"></p><div class="plot"><div class="legend">Garganta <span>Tempo →</span></div><canvas class="chart" id="chart" width="640" height="240" aria-label="Mapa de pressão ilustrativo do esôfago"></canvas><div class="legend">Junção com o estômago</div><hr><div class="legend">Menor pressão <span class="scale"></span> Maior pressão</div></div></div></div>
 <small>Simulações independentes com controle de tempo compartilhado. Cores e duração didáticas, sem dados de pacientes ou valor diagnóstico.</small></section>
@@ -88,7 +93,7 @@ for(let i=14;i<=286;i+=2){
 }
 $('tube').setAttribute('d','M'+upper.join(' L')+' L'+lower.reverse().join(' L')+'Z');
 for(const sign of [-1,1])$('gate'+sign).setAttribute('cy',80+sign*(7+12*open));
-$('drop').setAttribute('transform','translate('+x+' '+(80+11*smooth((x-292)/38))+') scale('+(reflux?-1:1)+' 1)');
+$('drop').setAttribute('transform','translate('+x+' '+(80-34*smooth((x-292)/38))+') scale('+(reflux?-1:1)+' 1)');
 $('phase').textContent=reflux?(t<.17?'O esfíncter relaxa':t<.56?'O líquido volta ao esôfago':'O esfíncter volta a fechar'):(t<.35?'O esôfago se contrai atrás do gole':t<.82?'O esfíncter relaxa e o líquido passa':'O esfíncter volta a fechar');
 $('tick').textContent=Math.round(100*t)+'%';}
 function route(){pair('sw','rf',reflux);$('pathtext').textContent=reflux?'No refluxo, parte do conteúdo retorna do estômago ao esôfago. Pode haver episódios sem doença.':'Na deglutição, a passagem para o estômago relaxa enquanto a onda muscular empurra o líquido.';paint()}

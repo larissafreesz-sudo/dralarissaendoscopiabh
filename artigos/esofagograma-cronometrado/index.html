@@ -39,10 +39,40 @@ input{accent-color:var(--accent)!important}
 #ondas svg g[stroke="#965c4c"]{stroke:#eec2a5}
 #ondas svg{background:radial-gradient(ellipse,#ffffff09,transparent 75%)}
 ::selection{background:var(--accent);color:var(--night)}
-}</style></head>
+}</style><style>
+@view-transition{navigation:auto}
+@media screen{
+html{scroll-padding-block:20px 94px}
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+a.lf-action,.lf-action:visited,.dark a.book,a.button,a.cta,.lf-dialog a{box-sizing:border-box;display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:52px;padding:13px 22px;border-radius:30px;border:1px solid #ffe5b5;background:linear-gradient(115deg,#ffe5b6,#edc27b);color:#10241f;font:700 16px/1.35 system-ui;text-align:center;text-decoration:none;box-shadow:0 6px 22px #0003}
+a.lf-action:after,.lf-dialog a:after{content:"↗";font-size:21px}
+.lf-fixed{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));right:max(20px,4vw);z-index:40;box-shadow:0 0 0 5px #0c1d1adb,0 10px 28px #0007!important}
+.lf-dialog{background:#102a25;color:#fff9ef;border:1px solid #527269;border-radius:24px;box-sizing:border-box;width:min(92vw,490px);max-height:88dvh;overflow:auto;padding:24px;box-shadow:0 20px 80px #0006;font:16px/1.5 system-ui;text-align:left}
+.lf-dialog::backdrop{background:#031712cf;backdrop-filter:blur(5px)}
+.lf-dialog h2{font:normal 30px/1.15 Georgia;margin:8px 0 18px}
+.lf-dialog button{float:right;background:#23443d;color:white;border:1px solid #75928a;border-radius:50%;width:44px;height:44px;font:24px system-ui;padding:0;cursor:pointer}
+.lf-dialog a{display:flex;justify-content:space-between;text-align:left;border-radius:15px;margin:12px 0;padding:14px 16px}
+.lf-dialog small{display:block;font:400 14px/1.45 system-ui;letter-spacing:0;color:inherit;margin-top:4px}
+.lf-dialog a:last-of-type{background:#204039;color:#ffdfaa;border-color:#77948d}
+html:has(.lf-dialog[open]){overflow:hidden}
+@media(max-width:600px){a.lf-fixed{left:5%;right:5%;font-size:15px}.lf-dialog{padding:18px}}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.23s}
+.lf-dialog[open]{animation:lfEnter .24s ease-out}
+@keyframes lfEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+a,button,.tile,.card{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease}
+@media(hover:hover){a.lf-action:hover,a.button:hover,.book:hover,.lf-dialog a:hover,.tile:hover,.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0005}}
+@supports(animation-timeline:view()){main>section:not(.hero),.tile,.card{animation:lfEnter linear both;animation-timeline:view();animation-range:entry 0% entry 18%}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+}
+@media print{.lf-fixed,.lf-dialog{display:none!important}}
+</style></head>
 <body>
 <header><a class="brand" href="/">Dra. Larissa Freesz</a><nav aria-label="Menu principal"><a href="/">Início</a><a href="/sobre/">Sobre</a><a href="/artigos/">Artigos</a><a href="/faq/">Perguntas frequentes</a><a href="/#contato">Contato</a></nav></header>
 <main><article><h1>Para que serve o esofagograma cronometrado?</h1><p class="lead">O exame mostra se o esôfago consegue levar o líquido até o estômago e quanto fica retido.</p><p>Publicado em <time datetime="2026-12-15">15 de dezembro de 2026</time></p><h2>Por que tirar mais de uma radiografia?</h2><p>Quando alguém sente a comida parar no peito, uma das perguntas é quanto tempo o esôfago leva para se esvaziar. Para acompanhar esse percurso, a pessoa bebe um contraste à base de bário, que aparece claro na radiografia. Com a pessoa em pé, a equipe registra imagens em intervalos definidos e mede a altura da coluna de líquido que ainda está no esôfago.</p><p>Imagine duas pessoas com a mesma altura de contraste na primeira imagem. Alguns minutos depois, em uma delas a coluna desapareceu. Na outra, parte do contraste continua acima da entrada do estômago. A segunda imagem mostra uma diferença que a primeira, sozinha, não revelava.</p><h2>O que significam os centímetros no laudo?</h2><p>Em um dos protocolos descritos pelo American College of Gastroenterology, com 236 mL de contraste, uma coluna acima de 5 cm após um minuto ou acima de 2 cm após cinco minutos sugere dificuldade de esvaziamento. Os centímetros indicam a altura do líquido retido. Para interpretar esses números, é preciso conferir o volume ingerido e o momento de cada imagem, porque os protocolos variam.</p><h2>Por que fazer também a manometria?</h2><p>O esofagograma acompanha a passagem do contraste. A <a href="/manometria-esofagica/">manometria esofágica</a> mede as pressões que o esôfago produz ao engolir e o relaxamento da passagem para o estômago. Os dois resultados ajudam a investigar a <a href="/disfagia/">dificuldade para engolir</a>, inclusive quando há suspeita de <a href="/acalasia/">acalasia</a>.</p><h2>Perguntas frequentes</h2><div class="qa"><h3>O que é o comprimido de bário?</h3><p>Alguns serviços incluem um comprimido de contraste de 13 mm. Ele pode ficar retido em um ponto pelo qual o líquido passou, informação útil quando a dificuldade ocorre principalmente com sólidos.</p></div><div class="qa"><h3>Contraste retido confirma acalasia?</h3><p>Não. A retenção mostra que o esvaziamento foi incompleto naquele intervalo. O médico considera outras causas de resistência à passagem e compara as imagens com a endoscopia e a manometria.</p></div><p>Conheça a <a href="/sobre/">Dra. Larissa Rodrigues Freesz</a>, especialista em Endoscopia e referência profissional deste site em Belo Horizonte, com atuação em motilidade esofágica.</p><h2>Referências</h2><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9468980/">Gyawali e colaboradores. Diretriz do ACG sobre testes fisiológicos do esôfago, 2020.</a></p><p><a href="https://doi.org/10.1111/nmo.14058">Yadlapati e colaboradores. Classificação de Chicago v4.0, 2021.</a></p><p>Veja <a href="https://manometriabelohorizonte.pages.dev/manometria/">como a manometria avalia os movimentos do esôfago</a>.</p><section><h2>Agendamento em Belo Horizonte</h2><p>Para esclarecer dúvidas sobre o preparo ou agendar manometria ou pHmetria com a Dra. Larissa Freesz, ligue para a Gastromed BH pelo <a href="tel:+553125141010">(31) 2514-1010</a>.</p></section></article></main>
 <footer>Dra. Larissa Rodrigues Freesz · CRM-MG 66743 · RQE 63617 (Endoscopia) · RQE 46699 (Cirurgia Geral)</footer>
-</body>
+<a class="lf-action lf-fixed" href="/#contato" data-agenda>Agendar consulta ou exame</a><dialog class="lf-dialog" aria-labelledby="lf-title"><form method="dialog" style="margin:0"><button aria-label="Fechar" type="submit">×</button></form><h2 id="lf-title">O que deseja<br>agendar?</h2><a href="https://wa.me/5531992080018?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20exame%20com%20a%20Dra.%20Larissa%20Freesz."><span>Endoscopia ou colonoscopia<small>WhatsApp da SEDIG · Santa Efigênia</small></span></a><a href="tel:+553125141010"><span>Manometria ou pHmetria<small>Ligar para a Gastromed BH · Barro Preto</small></span></a><a href="https://wa.me/5531992080018?text=Ol%C3%A1!%20A%20Dra.%20Larissa%20Freesz%20atende%20consultas%20nesta%20unidade%3F%20Gostaria%20de%20saber%20sobre%20a%20disponibilidade."><span>Verificar disponibilidade de consulta<small>Perguntar à SEDIG pelo WhatsApp</small></span></a><small>Peça atendimento com a Dra. Larissa Freesz. A clínica confirma a disponibilidade e o horário.</small></dialog>
+<script>(()=>{const dialog=document.querySelector('.lf-dialog');if(!dialog.showModal)return;document.querySelectorAll('[data-agenda]').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();dialog.showModal()}});dialog.onclick=e=>{if(e.target===dialog&&e.clientX>=0){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};const fixed=document.querySelector('.lf-fixed');if('IntersectionObserver' in window){const seen=new Set(),io=new IntersectionObserver(entries=>{for(const entry of entries)entry.isIntersecting?seen.add(entry.target):seen.delete(entry.target);fixed.style.display=seen.size?'none':''});document.querySelectorAll('.hero [data-agenda],#contato .book').forEach(e=>io.observe(e))}})()</script></body>
 </html>

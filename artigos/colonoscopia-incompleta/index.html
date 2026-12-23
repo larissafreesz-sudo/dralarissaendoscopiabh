@@ -39,7 +39,36 @@ input{accent-color:var(--accent)!important}
 #ondas svg g[stroke="#965c4c"]{stroke:#eec2a5}
 #ondas svg{background:radial-gradient(ellipse,#ffffff09,transparent 75%)}
 ::selection{background:var(--accent);color:var(--night)}
-}</style></head>
+}</style><style>
+@view-transition{navigation:auto}
+@media screen{
+html{scroll-padding-block:20px 94px}
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+a.lf-action,.lf-action:visited,.dark a.book,a.button,a.cta,.lf-dialog a{box-sizing:border-box;display:inline-flex;gap:12px;align-items:center;justify-content:center;min-height:52px;padding:13px 22px;border-radius:30px;border:1px solid #ffe5b5;background:linear-gradient(115deg,#ffe5b6,#edc27b);color:#10241f;font:700 16px/1.35 system-ui;text-align:center;text-decoration:none;box-shadow:0 6px 22px #0003}
+a.lf-action:after,.lf-dialog a:after{content:"↗";font-size:21px}
+.lf-fixed{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));right:max(20px,4vw);z-index:40;box-shadow:0 0 0 5px #0c1d1adb,0 10px 28px #0007!important}
+.lf-dialog{background:#102a25;color:#fff9ef;border:1px solid #527269;border-radius:24px;box-sizing:border-box;width:min(92vw,490px);max-height:88dvh;overflow:auto;padding:24px;box-shadow:0 20px 80px #0006;font:16px/1.5 system-ui;text-align:left}
+.lf-dialog::backdrop{background:#031712cf;backdrop-filter:blur(5px)}
+.lf-dialog h2{font:normal 30px/1.15 Georgia;margin:8px 0 18px}
+.lf-dialog button{float:right;background:#23443d;color:white;border:1px solid #75928a;border-radius:50%;width:44px;height:44px;font:24px system-ui;padding:0;cursor:pointer}
+.lf-dialog a{display:flex;justify-content:space-between;text-align:left;border-radius:15px;margin:12px 0;padding:14px 16px}
+.lf-dialog small{display:block;font:400 14px/1.45 system-ui;letter-spacing:0;color:inherit;margin-top:4px}
+.lf-dialog a:last-of-type{background:#204039;color:#ffdfaa;border-color:#77948d}
+html:has(.lf-dialog[open]){overflow:hidden}
+@media(max-width:600px){a.lf-fixed{left:5%;right:5%;font-size:15px}.lf-dialog{padding:18px}}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.23s}
+.lf-dialog[open]{animation:lfEnter .24s ease-out}
+@keyframes lfEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+a,button,.tile,.card{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease}
+@media(hover:hover){a.lf-action:hover,a.button:hover,.book:hover,.lf-dialog a:hover,.tile:hover,.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0005}}
+@supports(animation-timeline:view()){main>section:not(.hero),.tile,.card{animation:lfEnter linear both;animation-timeline:view();animation-range:entry 0% entry 18%}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+}
+@media print{.lf-fixed,.lf-dialog{display:none!important}}
+</style></head>
 <body>
 <header><a class="brand" href="/">Dra. Larissa Freesz</a><nav aria-label="Menu principal"><a href="/">Início</a><a href="/sobre/">Sobre</a><a href="/artigos/">Artigos</a><a href="/faq/">Perguntas frequentes</a><a href="/#contato">Contato</a></nav></header>
 <main><article><h1>Colonoscopia incompleta precisa ser repetida?</h1><p class="lead">Nem sempre. Outra colonoscopia ou uma colonografia por tomografia pode completar a avaliação.</p><p>Publicado em <time datetime="2026-12-13">13 de dezembro de 2026</time></p><h2>Até onde o aparelho chegou?</h2><p>O ceco é a primeira parte do intestino grosso e costuma ser o destino final do aparelho, que entra pelo reto. Quando o laudo diz “exame até o cólon transverso”, por exemplo, o médico conseguiu examinar parte do intestino, mas ainda faltou observar o cólon ascendente e o ceco. A frase “sem alterações nos segmentos examinados” só vale para a região que ficou visível.</p>
@@ -47,5 +76,6 @@ input{accent-color:var(--accent)!important}
 <p>A qualidade do <a href="/artigos/preparo-para-colonoscopia/">preparo intestinal</a> merece uma leitura separada. É possível chegar ao ceco e ainda assim ter dificuldade para enxergar a parede do intestino por causa de resíduos. Por isso, duas informações do laudo ajudam na consulta. Até onde o médico chegou? Em quais trechos conseguiu ver bem a mucosa?</p>
 <h2>Como examinar o trecho que faltou?</h2><p>Uma nova <a href="/colonoscopia/">colonoscopia</a> pode usar um aparelho diferente ou acessórios para vencer uma curva. A vantagem é poder colher biópsias e retirar <a href="/polipos-intestinais/">pólipos</a> durante o procedimento. Outra opção prevista nas diretrizes europeias é a colonografia por tomografia, que produz imagens do cólon. A escolha e o momento dependem do motivo da interrupção e do que foi feito no primeiro exame.</p><h2>Perguntas frequentes</h2><div class="qa"><h3>A colonoscopia incompleta significa que há um tumor?</h3><p>Não. A expressão informa o alcance do exame. Se o laudo descreve um estreitamento, a equipe avalia o aspecto e a localização para investigar a causa.</p></div><div class="qa"><h3>Se a tomografia mostrar um pólipo, ela já o retira?</h3><p>Não. A tomografia mostra imagens. Quando há indicação de retirar a lesão, a equipe planeja outro procedimento.</p></div><p>Conheça a formação da <a href="/sobre/">Dra. Larissa Rodrigues Freesz</a>, especialista em Endoscopia e referência profissional deste site em Belo Horizonte.</p><h2>Referências</h2><ul><li><a href="https://doi.org/10.1016/j.gie.2017.12.011">ASGE. Técnicas para completar a colonoscopia, 2018.</a></li><li><a href="https://doi.org/10.1055/a-1258-4819">ESGE e ESGAR. Alternativas de imagem à colonoscopia, 2020.</a></li></ul><section><h2>Agendamento em Belo Horizonte</h2><p>Para esclarecer dúvidas sobre o preparo ou agendar endoscopia ou colonoscopia com a Dra. Larissa Freesz, fale com a SEDIG pelo <a href="https://wa.me/5531992080018">WhatsApp (31) 99208-0018</a>.</p></section></article></main>
 <footer>Dra. Larissa Rodrigues Freesz · CRM-MG 66743 · RQE 63617 (Endoscopia) · RQE 46699 (Cirurgia Geral)</footer>
-</body>
+<a class="lf-action lf-fixed" href="/#contato" data-agenda>Agendar consulta ou exame</a><dialog class="lf-dialog" aria-labelledby="lf-title"><form method="dialog" style="margin:0"><button aria-label="Fechar" type="submit">×</button></form><h2 id="lf-title">O que deseja<br>agendar?</h2><a href="https://wa.me/5531992080018?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20exame%20com%20a%20Dra.%20Larissa%20Freesz."><span>Endoscopia ou colonoscopia<small>WhatsApp da SEDIG · Santa Efigênia</small></span></a><a href="tel:+553125141010"><span>Manometria ou pHmetria<small>Ligar para a Gastromed BH · Barro Preto</small></span></a><a href="https://wa.me/5531992080018?text=Ol%C3%A1!%20A%20Dra.%20Larissa%20Freesz%20atende%20consultas%20nesta%20unidade%3F%20Gostaria%20de%20saber%20sobre%20a%20disponibilidade."><span>Verificar disponibilidade de consulta<small>Perguntar à SEDIG pelo WhatsApp</small></span></a><small>Peça atendimento com a Dra. Larissa Freesz. A clínica confirma a disponibilidade e o horário.</small></dialog>
+<script>(()=>{const dialog=document.querySelector('.lf-dialog');if(!dialog.showModal)return;document.querySelectorAll('[data-agenda]').forEach(a=>{a.setAttribute('aria-haspopup','dialog');a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();dialog.showModal()}});dialog.onclick=e=>{if(e.target===dialog&&e.clientX>=0){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};const fixed=document.querySelector('.lf-fixed');if('IntersectionObserver' in window){const seen=new Set(),io=new IntersectionObserver(entries=>{for(const entry of entries)entry.isIntersecting?seen.add(entry.target):seen.delete(entry.target);fixed.style.display=seen.size?'none':''});document.querySelectorAll('.hero [data-agenda],#contato .book').forEach(e=>io.observe(e))}})()</script></body>
 </html>

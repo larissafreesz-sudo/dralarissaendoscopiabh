@@ -51,10 +51,10 @@ function move(a,b){yaw+=a;zoom=Math.min(1.75,Math.max(.8,zoom+b));draw()}
 $('left').onclick=()=>move(-.35,0);$('right').onclick=()=>move(.35,0);$('plus').onclick=()=>move(0,.2);$('minus').onclick=()=>move(0,-.2);$('home').onclick=()=>{yaw=0;zoom=1;draw()};
 model.onkeydown=e=>{let key={ArrowLeft:'left',ArrowRight:'right','+':'plus','-':'minus',Home:'home'}[e.key];if(key){e.preventDefault();$(key).click()}};
 let start=null,angle=0;model.onpointerdown=e=>{start=e.clientX;angle=yaw;model.setPointerCapture(e.pointerId)};model.onpointermove=e=>{if(start!==null){yaw=angle+(e.clientX-start)*.015;draw()}};model.onpointercancel=()=>start=null;model.onpointerup=e=>{if(start!==null&&Math.abs(e.clientX-start)<5){let r=model.getBoundingClientRect(),i=ids[Math.floor((e.clientY-r.top)*H/r.height)*W+Math.floor((e.clientX-r.left)*W/r.width)];if(i>=0)show(i)}start=null};show(0);
-let mode="sw",reflux=false,failed=false,ct=$('ctime'),tm=$('time'),chart=$('chart'),cc=chart.getContext('2d'),base=document.createElement('canvas');base.width=640;base.height=240;
+let mode="sw",reflux=false,ct=$('ctime'),tm=$('time'),chart=$('chart'),cc=chart.getContext('2d'),base=document.createElement('canvas');base.width=640;base.height=240;
 function trace(){
  let c=base.getContext('2d'),map=c.createImageData(640,240),colors=[[25,59,97],[20,153,150],[249,202,102],[224,88,57]];
- for(let y=0;y<240;y++)for(let x=0;x<640;x++){let p=x/640,h=y/240,gauss=t=>Math.exp(-t*t),v=.06+.64*gauss((h-.055)*37)*(1-gauss((p-.12)*23))+.76*gauss((h-.94)*25)*(1/(1+Math.exp(65*(p-.15)))+1/(1+Math.exp(-50*(p-.81))))+(failed?0:.91*gauss((p-.12-h*.68)*16)*gauss((h-.58)*1.65));let m=Math.min(2.999,3*v),k=Math.floor(m),i=(y*640+x)*4;for(let l=0;l<3;l++)map.data[i+l]=colors[k][l]+(m-k)*(colors[k+1][l]-colors[k][l]);map.data[i+3]=255}c.putImageData(map,0,0);pair('ok','fail',failed);$('traceinfo').textContent=failed?'Falta a faixa diagonal de contração no corpo do esôfago. Um gole isolado não define uma doença.':'A faixa inclinada mostra a contração avançando de cima para baixo. A pressão na saída diminui durante a passagem.';paintChart()}
+ for(let y=0;y<240;y++)for(let x=0;x<640;x++){let p=x/640,h=y/240,gauss=t=>Math.exp(-t*t),v=.06+.64*gauss((h-.055)*37)*(1-gauss((p-.12)*23))+.76*gauss((h-.94)*25)*(1/(1+Math.exp(65*(p-.15)))+1/(1+Math.exp(-50*(p-.81))))+(.91*gauss((p-.12-h*.68)*16)*gauss((h-.58)*1.65));let m=Math.min(2.999,3*v),k=Math.floor(m),i=(y*640+x)*4;for(let l=0;l<3;l++)map.data[i+l]=colors[k][l]+(m-k)*(colors[k+1][l]-colors[k][l]);map.data[i+3]=255}c.putImageData(map,0,0);paintChart()}
 function paintChart(){let t=+ct.value/100;$('ctick').textContent=Math.round(100*t)+'%';cc.drawImage(base,0,0);cc.fillStyle='white';cc.fillRect(637*t,0,3,240);}
 function paint(){let t=+tm.value/100;const bell=u=>Math.exp(-u*u),smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
 const x=reflux?330-197*smooth((t-.1)/.85):46+284*smooth(t/.94);
@@ -123,7 +123,7 @@ function player(prefix,slider,render,label){
 }
 const drawingPlayer=player('',tm,paint,'desenho'),plotPlayer=player('c',ct,paintChart,'gráfico');
 chart.onclick=e=>plotPlayer.seek(100*e.offsetX/chart.clientWidth);
-$('ok').onclick=$('fail').onclick=e=>{failed=e.currentTarget.id==='fail';plotPlayer.seek(0);trace()};
+
 $('mano').onclick=$('phprobe').onclick=$('sw').onclick=$('rf').onclick=e=>{mode=e.currentTarget.id;reflux=mode==='rf';drawingPlayer.seek(0);route();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)drawingPlayer.start()};trace();route();
 
 const topics=[

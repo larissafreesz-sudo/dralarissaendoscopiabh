@@ -90,12 +90,15 @@ if(probe){
  }
  $('electrode').style.display=ph?'':'none';
  $('electrode').setAttribute('cy',tip-5);
+ const proximalY=tip-5-135;
+ $('proximalPH').setAttribute('cy',proximalY);
+ $('proximalPH').style.display=ph&&proximalY>=19?'':'none';
 }
 $('drop').setAttribute('transform','translate('+x+' '+(80-34*smooth((x-292)/38))+') scale('+(reflux?-1:1)+' 1)');
-$('phase').textContent=man?(tip<250?'A sonda desce pelo esôfago':tip<288?'A sonda atravessa o esfíncter':'Os últimos sensores ficam no estômago'):ph?(tip<215?'A sonda fina desce pelo esôfago':'O sensor de pH fica acima do esfíncter'):reflux?(t<.17?'O esfíncter relaxa':t<.56?'O líquido volta ao esôfago':'O esfíncter volta a fechar'):(t<.35?'O esôfago se contrai atrás do gole':t<.82?'O esfíncter relaxa e o líquido passa':'O esfíncter volta a fechar');
+$('phase').textContent=man?(tip<250?'A sonda desce pelo esôfago':tip<288?'A sonda atravessa o esfíncter':'Os últimos sensores ficam no estômago'):ph?(tip<215?'A sonda fina desce pelo esôfago':'Os dois sensores medem a acidez em alturas diferentes'):reflux?(t<.17?'O esfíncter relaxa':t<.56?'O líquido volta ao esôfago':'O esfíncter volta a fechar'):(t<.35?'O esôfago se contrai atrás do gole':t<.82?'O esfíncter relaxa e o líquido passa':'O esfíncter volta a fechar');
 $('tick').textContent=Math.round(100*t)+'%';}
 function route(){for(const id of ['sw','rf','mano','phprobe'])$(id).setAttribute('aria-pressed',String(mode===id));
-$('pathtext').textContent=mode==='mano'?'A sonda entra pelo nariz. Os anéis azuis representam sensores que medem a pressão ao longo do esôfago e na entrada do estômago durante a deglutição.':mode==='phprobe'?'A sonda fina entra pelo nariz. O ponto dourado mostra o sensor que mede a acidez no esôfago. Em geral, ele fica 5 cm acima da borda superior do esfíncter esofágico inferior, localizado pela manometria.':reflux?'No refluxo, parte do conteúdo retorna do estômago ao esôfago. Pode haver episódios sem doença.':'Na deglutição, a passagem para o estômago relaxa enquanto a onda muscular empurra o líquido.';paint()}
+$('pathtext').textContent=mode==='mano'?'A sonda entra pelo nariz. Os anéis azuis representam sensores que medem a pressão ao longo do esôfago e na entrada do estômago durante a deglutição.':mode==='phprobe'?'A sonda fina entra pelo nariz. Os dois pontos amarelos representam os sensores de pH. Nesta sonda, o sensor distal fica cerca de 5 cm acima da borda superior do esfíncter esofágico inferior. O proximal fica 15 cm acima do distal, mais perto da garganta.':reflux?'No refluxo, parte do conteúdo retorna do estômago ao esôfago. Pode haver episódios sem doença.':'Na deglutição, a passagem para o estômago relaxa enquanto a onda muscular empurra o líquido.';paint()}
 function player(prefix,slider,render,label){
  let frame=0;
  const play=$(prefix+'play'),reset=$(prefix+'reset');

@@ -26,7 +26,7 @@ for (const file of files) {
   let published = source.replaceAll(previousOrigin, publicOrigin).replaceAll(workersOrigin, publicOrigin);
   if (file === 'index.html') {
     const verification = '<meta name="google-site-verification" content="GY-yMG-AKN-61S6eTdUf94TPKVY7E7bMLil7fqDEnsU">';
-    published = published.replace('</head>', `${verification}</head>`);
+    published = published.replace('</head>', `${verification}<meta name="google-site-verification" content="NA1GOZ_vEZSOAy07gRhB2eTmAdq6GKEY92Rk4YcFPjQ"></head>`);
   }
   await writeFile(target, published);
 }

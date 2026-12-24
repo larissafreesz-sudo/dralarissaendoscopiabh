@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 
 const previousOrigin = 'https://dralarissaendoscopia.netlify.app';
 const workersOrigin = 'https://dralarissaendoscopiabh.larissafreesz.workers.dev';
-const publicOrigin = 'https://larissafreesz.pages.dev';
+const publicOrigin = 'https://www.dralarissafreesz.com.br';
 const output = 'dist';
 const sitemap = await readFile('sitemap.xml', 'utf8');
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, location]) => {

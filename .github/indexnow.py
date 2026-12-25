@@ -1,4 +1,4 @@
-import os, subprocess, json, time
+import re, os, subprocess, json, time
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
@@ -21,6 +21,10 @@ for url in sorted(pages):
 if not targets:
     print('Sem mudanças de páginas neste domínio.')
     exit()
+def body(data):
+    html = data.decode('utf8')
+    html = re.sub(r'<meta name="google-site-verification"[^>]*>|<script[^>]*cloudflareinsights[^>]*>.*?</script>', '', html, flags=re.S)
+    return html.strip()
 def get(url):
     with urlopen(url, timeout=15) as res:
         if res.url != url: raise ValueError(res.url)
@@ -32,7 +36,7 @@ for attempt in range(18):
         assert set(targets) <= urls(get(base+'sitemap.xml'))
         if not initial:
             for url,path in targets.items():
-                assert get(url).strip() == Path(path).read_bytes().strip(), url
+                assert body(get(url)) == body(Path(path).read_bytes()), url
         break
     except Exception as exc:
         print('Aguardando publicação',repr(exc),flush=True)

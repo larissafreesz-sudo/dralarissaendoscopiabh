@@ -18,7 +18,7 @@ if (!routes.includes('/') || new Set(routes).size !== routes.length) {
 }
 
 await rm(output, { recursive: true, force: true });
-const files = [...routes.map(route => join(route.slice(1), 'index.html')), 'sitemap.xml', 'robots.txt'];
+const files = [...routes.map(route => join(route.slice(1), 'index.html')), 'sitemap.xml', 'robots.txt', '79273eace43be6f5064915a9eb2a667b.txt'];
 for (const file of files) {
   const source = await readFile(file, 'utf8');
   const target = join(output, file);
